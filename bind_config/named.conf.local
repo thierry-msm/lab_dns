@@ -1,0 +1,19 @@
+//
+// Do any local configuration here
+//
+
+// Consider adding the 1918 zones here, if they are not used in your
+// organization
+//include "/etc/bind/zones.rfc1918";
+
+// Minhas zonas para AngelCorp
+zone "angelcorp.com.br" {
+type master;
+file "/etc/bind/db.angelcorp.com.br";
+};
+
+// Zona Reversa 
+zone "0.17.172.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.172.17.0";
+};

@@ -1,0 +1,25 @@
+; Configuração de TTL
+$TTL    86400
+
+; Registro SOA
+@       IN      SOA     ns.angelcorp.com.br. admin.angelcorp.com.br. (
+                              2024103001         ; Serial
+                              3600               ; Refresh
+                              900                ; Retry
+                              604800             ; Expire
+                              86400 )            ; Negative Cache TTL
+
+; Servidores de Nomes (NS) para esta zona reversa
+@       IN      NS      ns.angelcorp.com.br.
+@       IN      NS      ns2.angelcorp.com.br.
+
+; -------------------------------------------------------------------------
+; Registros PTR (Pointer) - O inverso do A
+; Mapeia o IP 172.17.0.X para um nome
+; -------------------------------------------------------------------------
+
+; 172.17.0.3 -> ns.angelcorp.com.br
+3       IN      PTR     ns.angelcorp.com.br.
+
+; ns2
+3       IN      PTR     ns2.angelcorp.com.br.

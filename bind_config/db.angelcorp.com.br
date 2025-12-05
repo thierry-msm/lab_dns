@@ -1,0 +1,50 @@
+; Configuracoes�o de TTL padrao�(24 horas)
+$TTL    86400
+
+; Registro SOA (Start of Authority)
+@       IN      SOA     ns.angelcorp.com.br. admin.angelcorp.com.br. (
+                              2024103001         ; Serial (YYYYMMDDNN)
+                              3600               ; Refresh (1 hora)
+                              900                ; Retry (15 minutos)
+                              604800             ; Expire (1 semana)
+                              86400 )            ; Negative Cache TTL (1 dia)
+
+; -------------------------------------------------------------------------
+; Registros NS (Name Server) - quem responde por este dom�dominio
+; -------------------------------------------------------------------------
+@       IN      NS      ns.angelcorp.com.br.
+@       IN      NS      ns2.angelcorp.com.br.
+
+; -------------------------------------------------------------------------
+; Registros MX (Mail Exchanger) - quem recebe os emails
+; -------------------------------------------------------------------------
+@       IN      MX      10      mail.angelcorp.com.br.
+
+; -------------------------------------------------------------------------
+; Registros A (IPv4) - Mapeamento Nome -> Ip
+; -------------------------------------------------------------------------
+ns      IN      A       172.17.0.3
+ns2     IN      A       172.17.0.3
+
+; Os serviços abaixo podem manter os IPs fictícios do laboratório (10.0.0.x)
+www     IN      A       127.0.0.1
+mail    IN      A       127.0.0.1
+intranet IN     A       127.0.0.1
+
+; NGNX
+relatorios  IN      A       127.0.0.1
+docs        IN      A       127.0.0.1
+
+; -------------------------------------------------------------------------
+; Registros AAAA (IPv6) - Mapeamento Nome -> IPv6
+; -------------------------------------------------------------------------
+ns      IN      AAAA    2001:db8:cafe::1
+ns2     IN      AAAA    2001:db8:cafe::1
+www     IN      AAAA    2001:db8:cafe::2
+mail    IN      AAAA    2001:db8:cafe::3
+intranet IN     AAAA    2001:db8:cafe::4
+
+; -------------------------------------------------------------------------
+; Registros CNAME (Canonical Name) - Apelidos
+; -------------------------------------------------------------------------
+ftp     IN      CNAME   www.angelcorp.com.br.
